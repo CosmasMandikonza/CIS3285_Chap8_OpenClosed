@@ -1,0 +1,25 @@
+name: Assignment 11 — Interface refactor verification
+
+on:
+  push:
+    branches:
+      - assignment-11-interface-open-closed
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore and build original solution
+        run: |
+          dotnet restore CIS3285_Chap8_OpenClosed.sln
+          dotnet build CIS3285_Chap8_OpenClosed.sln --no-restore --configuration Release
+      - name: Run AbstractTrader interface tests
+        run: dotnet test AbstractTraderTests/AbstractTraderTests.csproj --configuration Release --logger 'console;verbosity=normal'
