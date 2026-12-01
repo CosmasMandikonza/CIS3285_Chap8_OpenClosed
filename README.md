@@ -1,37 +1,35 @@
-# CIS 3285 Chapter 8: Open-Closed Principle
+# CIS 3285 Chapter 8: Open/Closed Principle
 
-This repository contains two console applications and a test project:
+This repository contains two teaching examples targeting **.NET 10**:
 
-- **AbstractTrader** demonstrates the abstract-class version.
-- **VirtualTrader** demonstrates the virtual-method version and is referenced by the tests.
-- **VirtualTraderTests** contains the MSTest tests for `VirtualTrader`.
+- **AbstractTrader** — updated for **Assignment 11** to use the `ITradeProcessor` interface instead of an abstract base class. The interface declares only `void ProcessTrades(Stream stream)`. `TradeProcessorVersion1` and `TradeProcessorVersion2` implement the interface and each contain their own `ProcessTrades` and `LogMessage` methods.
+- **VirtualTrader** — the original virtual-method example, intentionally unchanged.
+- **VirtualTraderTests** — the preexisting tests for the VirtualTrader example.
+- **AbstractTraderTests** — focused tests for the Assignment 11 interface and both implementations.
 
-All projects target **.NET 10** (`net10.0`). Install the .NET 10 SDK and Visual Studio Code with the recommended C# Dev Kit extension to build, run, test, and debug the projects.
+## Assignment 11 — What changed
 
-## Open in VS Code
+The previous `AbstractTrader/TradeProcessor.cs` abstract class has been replaced by `AbstractTrader/ITradeProcessor.cs`. The processor implementations no longer use `override`, `abstract` or `virtual` method descriptors. The application's `Program.cs` uses an `ITradeProcessor` variable so it can select either version without changing the code that calls `ProcessTrades()`.
 
-Open this repository folder in VS Code. If prompted, install the recommended C# Dev Kit extension. Then use the integrated terminal for the commands below, or select a launch configuration from **Run and Debug**.
+## Build and verify
 
-## Build and test
+From the repository root, with the **.NET 10 SDK** installed:
 
-From the repository root:
-
-```sh
-dotnet build CIS3285_Chap8_OpenClosed.sln
-dotnet test CIS3285_Chap8_OpenClosed.sln
+```powershell
+dotnet restore CIS3285_Chap8_OpenClosed.sln
+dotnet build CIS3285_Chap8_OpenClosed.sln --no-restore
+dotnet test AbstractTraderTests/AbstractTraderTests.csproj
 ```
 
-## Run an application
+The GitHub Actions workflow `Assignment 11 — Interface refactor verification` runs these checks automatically on the assignment branch and its pull request.
 
-Choose either example:
+## Run
 
-```sh
+```powershell
 dotnet run --project AbstractTrader/AbstractTrader.csproj
 dotnet run --project VirtualTrader/VirtualTrader.csproj
 ```
 
-Each application waits for a key press before it exits.
+Both console applications use `Console.ReadKey()` to wait for a key before exiting.
 
-## VS Code tasks and debugging
-
-Open **Terminal > Run Task** to find tasks for building the solution, running the tests, or running either application. The **Run and Debug** view also provides launch configurations for both console applications.
+**Submission:** Submit the pull request for the Part 1 code changes plus the separate Word document with the three Part 2 answers.
